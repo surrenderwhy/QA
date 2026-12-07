@@ -85,4 +85,59 @@ public class DemoTest {
         int result = pickupService.calculate(order);
         assertEquals(0, result);
     }
+
+    @Test
+    void test_9() {
+        PricingPolicy pickup = new PickupPricingPolicy();
+        DeliveryService pickupService = new DeliveryService(pickup);
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            pickupService.calculate(null);
+        });
+
+        assertEquals("Заказ не должен быть null", exception.getMessage());
+    }
+
+    @Test
+    void test_10() {
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,  () -> {
+            new DeliveryAddress (" ", "Chapaeva", 45) ;
+        });
+        assertEquals("Параметр ГОРОД не может быть пустым", exception.getMessage());
+    }
+
+    @Test
+    void test_11() {
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,  () -> {
+            new DeliveryAddress ("Saratov", " ", 45) ;
+        });
+        assertEquals("Параметр УЛИЦА не может быть пустым", exception.getMessage());
+    }
+
+    @Test
+    void test_12() {
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,  () -> {
+            new DeliveryAddress ("Saratov", "Chapaeva", -1) ;
+        });
+        assertEquals("Номер дома не может быть отрицательным или равным нулю", exception.getMessage());
+    }
+
+    @Test
+    void test_13() {
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,  () -> {
+            new DeliveryAddress ("Saratov", "Chapaeva", 0) ;
+        });
+        assertEquals("Номер дома не может быть отрицательным или равным нулю", exception.getMessage());
+    }
+
+    @Test
+    void test_14() {
+        DeliveryAddress address = new DeliveryAddress("Saratov  ", " Chapaeva ", 45);
+
+        String actualCity = address.getCity();
+        String actualStreet = address.getStreet();
+
+        assertEquals("Saratov", actualCity);
+        assertEquals("Chapaeva", actualStreet);
+    }
 }
