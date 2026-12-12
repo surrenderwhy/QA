@@ -140,4 +140,16 @@ public class DemoTest {
         assertEquals("Saratov", actualCity);
         assertEquals("Chapaeva", actualStreet);
     }
+
+    @Test
+    void test_15() {
+        PickupPricingPolicy pickup = new PickupPricingPolicy();
+        assertEquals("pickup", pickup.getName());
+    }
+
+    @Test
+    void test_16() {
+        CourierPricingPolicy pickup = new CourierPricingPolicy();
+        assertEquals("сourier", pickup.getName());
+    }
 }

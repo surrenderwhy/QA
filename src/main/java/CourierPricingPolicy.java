@@ -1,9 +1,9 @@
-public class CourierPricingPolicy implements PricingPolicy {
+public class CourierPricingPolicy extends AbstractPricingPolicy  {
+    public CourierPricingPolicy() {
+        super("сourier");
+    }
     @Override
-    public int calculate(DeliveryOrder order) {
-        if (order == null) {
-            throw new IllegalArgumentException("Заказ не должен быть null");
-        }
+    protected int doCalculate(DeliveryOrder order) {
         return DeliveryPricing.calculate(order.getAmount(), order.getDistanceKm(), order.isExpress());
     }
 }

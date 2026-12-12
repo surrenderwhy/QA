@@ -1,9 +1,9 @@
-public class PickupPricingPolicy implements PricingPolicy {
+public class PickupPricingPolicy extends AbstractPricingPolicy {
+    public PickupPricingPolicy() {
+        super("pickup");
+    }
     @Override
-    public int calculate(DeliveryOrder order) {
-        if (order == null) {
-            throw new IllegalArgumentException("Заказ не должен быть null");
-        }
+    protected int doCalculate(DeliveryOrder order) {
         return 0;
     }
 }
