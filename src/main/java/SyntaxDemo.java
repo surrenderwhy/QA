@@ -17,6 +17,20 @@ public class SyntaxDemo {
         return n * factorial(n - 1); // рекурсивный случай
     }
 
+    static int summ(int m) {
+        if (m <= 0) {          // базовый случай
+            return 0;
+        }
+        return m + summ(m - 1); // рекурсивный шаг
+    }
+
+    static int sum(int y) {
+        if (y <= 0) {          // базовый случай
+            return 0;
+        }
+        return y + sum(y - 1); // рекурсивный шаг
+    }
+
     // switch по DeliveryMode
     public static void main(String[] args) {
         DeliveryMode mode = DeliveryMode.STANDARD;
@@ -39,7 +53,11 @@ public class SyntaxDemo {
 //varargs-сумма
         System.out.println("\nVarargs-сумма: " + varargs(1, 2, 50, 10));
 //рекурсивную сумму 1..n с базовым случаем
-        System.out.println("\nРекурсивную сумму 1..n с базовым случаем: " + factorial(1));   // 1! = 1
+        int m = 4;
+        System.out.println("\nРекурсивную сумму 1..n с базовым случаем: " + summ(m));
+        int y = 0;
+        System.out.println("\nРекурсивную сумму 1..n с граничным случаем: " + sum(y));
+
     }
 
 }

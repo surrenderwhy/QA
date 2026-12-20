@@ -30,13 +30,12 @@ public class ArrayExercisesTest {
     }
     @Test
     void test_4() {//вывод количества валидных сумм, мак и мин суммы
-        DeliveryOrder order1 = new DeliveryOrder(2999, 10, true);
-        DeliveryOrder order2 = new DeliveryOrder(3000, 100, true);
-        DeliveryOrder order3 = new DeliveryOrder(0, 21, true);
+        DeliveryOrder order1 = new DeliveryOrder(1200, 10, true);
+        DeliveryOrder order2 = new DeliveryOrder(3400, 100, true);
 
-        int[] ArraySum = {order1.getAmount(), order2.getAmount(), order3.getAmount()};
+        int[] ArraySum = {order1.getAmount(), order2.getAmount()};
         int[] result = ArrayExercises.ArrayEx(ArraySum);
-        assertArrayEquals(result, new int[]{3, 3000, 0});
+        assertArrayEquals(result, new int[]{2, 3400, 1200});
     }
     @Test
     void test_5() {
@@ -57,10 +56,15 @@ public class ArrayExercisesTest {
         DeliveryOrder order3 = new DeliveryOrder(0, 21, true);
 
         int[] ArraySum = {order1.getAmount(), order2.getAmount(), order3.getAmount()};
+
+        int[] foundResult = ArrayExercises.FoundSum(ArraySum, 0);
+        assertEquals(2, foundResult[0]); // линейный поиск: 0 на позиции 2 в {2999, 3000, 0}
+        assertEquals(0, foundResult[1]);
+
         int[] ArrayCopy = new int[ArraySum.length];
         System.arraycopy(ArraySum, 0, ArrayCopy, 0, ArraySum.length);
-
-        assertArrayEquals(ArraySum, ArrayCopy);
+        Arrays.sort(ArrayCopy);
+        assertEquals(0, Arrays.binarySearch(ArrayCopy, 0));
     }
     @Test
     void test_7() {//проверка на сравнение суммы каждой строки массива с массивом результата
@@ -108,6 +112,31 @@ public class ArrayExercisesTest {
         ArraySumCopy[0][0] = 777;
         assertArrayEquals(ArraySumCopy, ArraySumTwoD);
     }
+    @Test
+    void test_11() {
+        int[] array = new int[] {-7,5,9}; // положительный минимум без нуля и пропуск отрицательных
+        int[] result = ArrayExercises.ArrayEx(array);
+        assertEquals(5, result[2]);
+    }
+    @Test
+    void test_12() { // отсутствующее значение: линейный -1, бинарный любой отрицательный
+        int[] array = new int[] {2999, 3000, 0};
+        int[] foundResult = ArrayExercises.FoundSum(array, 25);
 
+        assertEquals(-1, foundResult[0]);      // линейный поиск не найдено
+        assertTrue(foundResult[1] < 0);        // бинарный тоже не найдено
+    }
+
+    @Test
+    void test_13() { // сохранность входа: сортировка шла в копии, оригинал не изменился
+        int[] array = new int[] {5, 1, 9, 3};
+        int[] before = array.clone();
+
+        int[] foundResult = ArrayExercises.FoundSum(array, 9);
+        assertEquals(2, foundResult[0]); // линейный 9 на позиции 2
+
+        assertArrayEquals(before, array); // оригинал цел
+        assertFalse(Arrays.equals(array, new int[] {1, 3, 5, 9})); // и не отсортирован
+    }
 
 }

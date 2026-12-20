@@ -8,8 +8,8 @@ public class ArrayExercises {
         }
 
         int count = 0; // счётчик неотрицательных элементов
-        int min = 0; // начальный минимум = 0
-        int max = 0; // начальный максимум = 0
+        int min = Integer.MAX_VALUE;
+        int max = Integer.MIN_VALUE;
 
         for (int i = 0; i < ArraySum.length; i++) { // цикл по индексам от 0 до length-1
             if (ArraySum[i] < 0) { // Отрицательные элементы пропускаем
@@ -78,6 +78,7 @@ public class ArrayExercises {
 
         int foundsummer = 0;
         int[] foundResult = FoundSum(ArraySum, foundsummer);
+
         System.out.println("Индекс найденной суммы по бинарному поиску : " + foundResult[0]);
         System.out.println("Индекс найденной суммы по бинарному поиску : " + foundResult[1]);
 
@@ -108,9 +109,15 @@ public class ArrayExercises {
         int[] row4 = ArraySumTwoD[3].clone();
         System.out.println("Копирование четвертой строки : " + Arrays.toString(row4));
 
+        row4[1] = 100;
+        row4[2] = 100;
+
         ArraySumCopy[0][0] = 777;
-        System.out.println("После изменения 1 элемента строки и столбца в копии: " + Arrays.deepToString(ArraySumTwoD));
+        System.out.println("\nПосле изменения 1 элемента строки и столбца в копии: " + Arrays.deepToString(ArraySumCopy));
         System.out.println("Оригинал ArraySumTwoD стал: " + Arrays.deepToString(ArraySumTwoD));
 // получается после изменении в копии, элемент меняется и в оригинале, так как по сути переменная массива копии это просто ссылка на массив оригинала
+
+        System.out.println("\nПосле изменения 1 и 2 элемента (по индексу) 4ой строки в копии: " + Arrays.toString(row4));
+        System.out.println("Оригинал ArraySumTwoD стал: " + Arrays.deepToString(ArraySumTwoD));
     }
 }
