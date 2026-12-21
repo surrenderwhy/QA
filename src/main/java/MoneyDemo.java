@@ -16,8 +16,8 @@ public class MoneyDemo {
 
     public static void main(String[] args) {
         //сумма 0.10 + 0.20 в double
-        System.out.println("Сумма 0.10 + 0.20 = " + BigDecimal.valueOf(0.10 + 0.20));
-
+        //System.out.println("Сумма 0.10 + 0.20 = " + BigDecimal.valueOf(0.10 + 0.20));
+        System.out.println("Сумма 0.10 + 0.20 = " + new BigDecimal("0.10").add(new BigDecimal("0.20")));
         //12.5% от 1999.90 с явным округлением до двух знаков
         BigDecimal a = new BigDecimal("0.125");
         BigDecimal b = new BigDecimal("1999.90");

@@ -1,5 +1,7 @@
 import org.junit.jupiter.api.Test;
 
+import java.util.regex.Pattern;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class OrderLineParserTest {
@@ -22,7 +24,7 @@ public class OrderLineParserTest {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,  () -> {
             OrderLineParser.parse("10;5;EXPRESS;Москва;Тверская; ");
         });
-        assertEquals("Поле ну может быть пустым", exception.getMessage());
+        assertEquals("Поле не может быть пустым", exception.getMessage());
     }
     @Test
     void test_4() {//номер дома буквами
@@ -70,7 +72,7 @@ public class OrderLineParserTest {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,  () -> {
             OrderLineParser.parse("10;5; ;Москва;Тверская;12");
         });
-        assertEquals("Поле ну может быть пустым", exception.getMessage());
+        assertEquals("Поле не может быть пустым", exception.getMessage());
     }
     @Test
     void test_10() {//сумма заказа буквами
@@ -79,4 +81,55 @@ public class OrderLineParserTest {
         });
         assertEquals("Неверный формат данных у числового значения", exception.getMessage());
     }
+    @Test
+    void test_11() {//валидно с разным регистром у экспресс
+        String line = "        10;5;eXpress;Москва;Тверская;12              ";
+        OrderDraft result = OrderLineParser.parse(line);
+
+        assertEquals(10, result.getOrder().getAmount());
+        assertEquals(5, result.getOrder().getDistanceKm());
+        assertTrue(result.getOrder().isExpress());
+        assertEquals("Москва", result.getAddress().getCity());
+        assertEquals("Тверская", result.getAddress().getStreet());
+        assertEquals(12, result.getAddress().getHouse());
+        assertEquals(DeliveryMode.EXPRESS, result.getMode());
+    }
+    //@Test
+    //void test() {//число вне диапозона инт
+            //    IllegalArgumentException  exception = assertThrows(IllegalArgumentException .class,  () -> {
+    //   OrderLineParser.parse("99999999999;5;EXPRESS;Москва;Тверская;12");
+    //  });
+    //    assertEquals("Неверный формат данных у числового значения", exception.getMessage());
+    @Test
+    void test_12() {//валидно
+        String line = "10;5;EXPRESS;Москва;Тверская;12";
+
+        OrderDraft result = OrderLineParser.parse(line);
+        OrderDraft result1 = OrderLineParser.parse(line, ";");
+
+        assertEquals(10, result.getOrder().getAmount());
+        assertEquals(5, result.getOrder().getDistanceKm());
+        assertTrue(result.getOrder().isExpress());
+        assertEquals("Москва", result.getAddress().getCity());
+        assertEquals("Тверская", result.getAddress().getStreet());
+        assertEquals(12, result.getAddress().getHouse());
+        assertEquals(DeliveryMode.EXPRESS, result.getMode());
+
+        assertEquals(10, result1.getOrder().getAmount());
+        assertEquals(5, result1.getOrder().getDistanceKm());
+        assertTrue(result1.getOrder().isExpress());
+        assertEquals("Москва", result1.getAddress().getCity());
+        assertEquals("Тверская", result1.getAddress().getStreet());
+        assertEquals(12, result1.getAddress().getHouse());
+        assertEquals(DeliveryMode.EXPRESS, result1.getMode());
+    }
+    @Test
+    void test_13() {
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,  () -> {
+            OrderLineParser.parse("10;5;EXPRESS;Москва;Тверская;12", null);
+        });
+        assertEquals("Разделитель не может быть null или пустой строкой", exception.getMessage());
+    }
+
+
 }
