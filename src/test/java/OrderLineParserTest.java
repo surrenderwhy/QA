@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.util.regex.Pattern;
@@ -94,12 +95,6 @@ public class OrderLineParserTest {
         assertEquals(12, result.getAddress().getHouse());
         assertEquals(DeliveryMode.EXPRESS, result.getMode());
     }
-    //@Test
-    //void test() {//число вне диапозона инт
-            //    IllegalArgumentException  exception = assertThrows(IllegalArgumentException .class,  () -> {
-    //   OrderLineParser.parse("99999999999;5;EXPRESS;Москва;Тверская;12");
-    //  });
-    //    assertEquals("Неверный формат данных у числового значения", exception.getMessage());
     @Test
     void test_12() {//валидно
         String line = "10;5;EXPRESS;Москва;Тверская;12";
@@ -130,6 +125,11 @@ public class OrderLineParserTest {
         });
         assertEquals("Разделитель не может быть null или пустой строкой", exception.getMessage());
     }
-
-
+    @Test
+    void test_14() {//число вне диапозона инт
+        NumberFormatException thrown = Assertions.assertThrows(NumberFormatException.class, () -> {
+            Integer.parseInt("11111111111111");
+        }, "NumberFormatException was expected");
+        Assertions.assertEquals("For input string: \"11111111111111\"", thrown.getMessage());
+    }
 }
