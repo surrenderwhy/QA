@@ -128,8 +128,8 @@ public class OrderLineParserTest {
     @Test
     void test_14() {//число вне диапозона инт
         NumberFormatException thrown = Assertions.assertThrows(NumberFormatException.class, () -> {
-            Integer.parseInt("11111111111111");
+            OrderLineParser.parse("10000000000000000;5;EXPRESS;Москва;Тверская;12");
         }, "NumberFormatException was expected");
-        Assertions.assertEquals("For input string: \"11111111111111\"", thrown.getMessage());
+        Assertions.assertEquals("For input string: \"10000000000000000\"", thrown.getMessage());
     }
 }
