@@ -167,4 +167,25 @@ public class OrderLineParserTest {
         });
         assertEquals("Разделитель не может быть null или пустой строкой", exception.getMessage());
     }
+    @Test
+    void test_18()  { // пустая строка
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            OrderLineParser.parse("10;5;EXPRESS;Москва;Тверская;12", "");
+        });
+        assertEquals("Разделитель не может быть null или пустой строкой", exception.getMessage());
+    }
+    @Test
+    void test_19() {//проверка: раздлитель по |, если как рег выражение то разобьет по любому символу
+        String line = "10|5|EXPRESS|Москва|Тверская|12";
+//если бы не экранироавние разбил строку посимвольно
+        OrderDraft result = OrderLineParser.parse(line, "|");
+
+        assertEquals(10, result.getOrder().getAmount());
+        assertEquals(5, result.getOrder().getDistanceKm());
+        assertTrue(result.getOrder().isExpress());
+        assertEquals("Москва", result.getAddress().getCity());
+        assertEquals("Тверская", result.getAddress().getStreet());
+        assertEquals(12, result.getAddress().getHouse());
+        assertEquals(DeliveryMode.EXPRESS, result.getMode());
+    }
 }

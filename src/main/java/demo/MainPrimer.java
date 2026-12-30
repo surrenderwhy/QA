@@ -1,3 +1,5 @@
+package demo;
+
 public class MainPrimer {
     public static void main(String[] args) {
         for (EnumPrimer coffeeSize : EnumPrimer.values()) {
