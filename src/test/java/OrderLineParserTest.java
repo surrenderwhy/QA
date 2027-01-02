@@ -132,4 +132,60 @@ public class OrderLineParserTest {
         }, "NumberFormatException was expected");
         Assertions.assertEquals("For input string: \"10000000000000000\"", thrown.getMessage());
     }
+    @Test
+    void test_15() {//проверка: код должен передавать обычный разделитель без самостоятельного экранирования
+        String line = "10;5;EXPRESS;Москва;Тверская;12";
+
+        OrderDraft result = OrderLineParser.parse(line, ";");
+
+        assertEquals(10, result.getOrder().getAmount());
+        assertEquals(5, result.getOrder().getDistanceKm());
+        assertTrue(result.getOrder().isExpress());
+        assertEquals("Москва", result.getAddress().getCity());
+        assertEquals("Тверская", result.getAddress().getStreet());
+        assertEquals(12, result.getAddress().getHouse());
+        assertEquals(DeliveryMode.EXPRESS, result.getMode());
+    }
+    @Test
+    void test_16() {//проверка: раздлитель по точке, если как рег выражение то разобьет по любому символу
+        String line = "10.5.EXPRESS.Москва.Тверская.12";
+//если бы не экранироавние разбил строку посимвольно
+        OrderDraft result = OrderLineParser.parse(line, ".");
+
+        assertEquals(10, result.getOrder().getAmount());
+        assertEquals(5, result.getOrder().getDistanceKm());
+        assertTrue(result.getOrder().isExpress());
+        assertEquals("Москва", result.getAddress().getCity());
+        assertEquals("Тверская", result.getAddress().getStreet());
+        assertEquals(12, result.getAddress().getHouse());
+        assertEquals(DeliveryMode.EXPRESS, result.getMode());
+    }
+    @Test
+    void test_17()  { // пустой разделитель
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            OrderLineParser.parse("10;5;EXPRESS;Москва;Тверская;12", " ");
+        });
+        assertEquals("Разделитель не может быть null или пустой строкой", exception.getMessage());
+    }
+    @Test
+    void test_18()  { // пустая строка
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            OrderLineParser.parse("10;5;EXPRESS;Москва;Тверская;12", "");
+        });
+        assertEquals("Разделитель не может быть null или пустой строкой", exception.getMessage());
+    }
+    @Test
+    void test_19() {//проверка: раздлитель по |, если как рег выражение то разобьет по любому символу
+        String line = "10|5|EXPRESS|Москва|Тверская|12";
+//если бы не экранироавние разбил строку посимвольно
+        OrderDraft result = OrderLineParser.parse(line, "|");
+
+        assertEquals(10, result.getOrder().getAmount());
+        assertEquals(5, result.getOrder().getDistanceKm());
+        assertTrue(result.getOrder().isExpress());
+        assertEquals("Москва", result.getAddress().getCity());
+        assertEquals("Тверская", result.getAddress().getStreet());
+        assertEquals(12, result.getAddress().getHouse());
+        assertEquals(DeliveryMode.EXPRESS, result.getMode());
+    }
 }

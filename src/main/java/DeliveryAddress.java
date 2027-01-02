@@ -74,14 +74,14 @@ public final class DeliveryAddress {
         System.out.println("Сравнение через c deliveryAddress1 .equals() : " + deliveryAddress.equals(deliveryAddress1)); // true  - одинаковые символы
 
         System.out.println("\n"+ deliveryAddress1);
-        System.out.println("\nХэш-код deliveryAddress: " + deliveryAddress.hashCode()); // хэш одинаковый, объекты равны через equals
+        System.out.println("\nХэш-код deliveryAddress: " + deliveryAddress.hashCode());
         System.out.println("Сравнение хэш-кодов: " + (deliveryAddress.hashCode() == deliveryAddress1.hashCode()));
 
         System.out.println("\n"+ deliveryAddress2);
         System.out.println("\nСравнение c deliveryAddress2 через  == : " + (deliveryAddress == deliveryAddress2));      // false - разные объекты
         System.out.println("Сравнение c deliveryAddress2 через .equals() : " + deliveryAddress.equals(deliveryAddress2)); // false - разные символы
 
-        System.out.println("\nХэш-код deliveryAddress2: " + deliveryAddress2.hashCode()); // хэш не одинаковый, объекты не равны через equals
+        System.out.println("\nХэш-код deliveryAddress2: " + deliveryAddress2.hashCode());
         System.out.println("Сравнение хэш-кодов: " + (deliveryAddress.hashCode() == deliveryAddress2.hashCode()));
 
         System.out.println("\n"+ deliveryAddress3);

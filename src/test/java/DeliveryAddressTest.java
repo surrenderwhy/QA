@@ -72,7 +72,6 @@ public class DeliveryAddressTest {
         DeliveryAddress deliveryAddress2= new DeliveryAddress("Москва", "Ленина", 21);
         assertEquals(false, deliveryAddress == deliveryAddress2);
         assertEquals(false, deliveryAddress.equals(deliveryAddress2));
-        assertEquals(false, (deliveryAddress.hashCode() == deliveryAddress2.hashCode()));
     }
     @Test
     void test_10() { //  Сравнение с null
@@ -99,7 +98,6 @@ public class DeliveryAddressTest {
         DeliveryAddress deliveryAddress1 = new DeliveryAddress("Москва", "Chapaeva", 45);
         assertEquals(false, deliveryAddress == deliveryAddress1);
         assertEquals(false, deliveryAddress.equals(deliveryAddress1));
-        assertEquals(false, (deliveryAddress.hashCode() == deliveryAddress1.hashCode()));
     }
     @Test
     void test_13() {
@@ -107,7 +105,6 @@ public class DeliveryAddressTest {
         DeliveryAddress deliveryAddress1 = new DeliveryAddress("Saratov", "Ленина", 45);
         assertEquals(false, deliveryAddress == deliveryAddress1);
         assertEquals(false, deliveryAddress.equals(deliveryAddress1));
-        assertEquals(false, (deliveryAddress.hashCode() == deliveryAddress1.hashCode()));
     }
     @Test
     void test_14() {
@@ -115,6 +112,5 @@ public class DeliveryAddressTest {
         DeliveryAddress deliveryAddress1 = new DeliveryAddress("Saratov", "Chapaeva", 50);
         assertEquals(false, deliveryAddress == deliveryAddress1);
         assertEquals(false, deliveryAddress.equals(deliveryAddress1));
-        assertEquals(false, (deliveryAddress.hashCode() == deliveryAddress1.hashCode()));
     }
 }

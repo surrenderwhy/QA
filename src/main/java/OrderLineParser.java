@@ -9,11 +9,11 @@ public class OrderLineParser { // Объявление публичного кл
         if (line == null || line.isBlank()) {
             throw new IllegalArgumentException("Строка не может быть null или пустой");
         }
-        if (delimiter == null || line.isBlank()) {
+        if (delimiter == null || delimiter.isBlank()) {
             throw new IllegalArgumentException("Разделитель не может быть null или пустой строкой");
         }
         line = line.strip();  // Удаляем пробелы в начале и конце строки (strip() — современная замена trim())
-        String[] arrayline = line.split(delimiter , -1 ); // Второй аргумент -1 сохраняет пустые строки в конце (важно для валидации)
+        String[] arrayline = line.split(Pattern.quote(delimiter) , -1 ); // Второй аргумент -1 сохраняет пустые строки в конце (важно для валидации)
 
         if (arrayline.length != 6) {
             throw new IllegalArgumentException("Неверное количество полей: ожидается 6");
@@ -56,16 +56,15 @@ public class OrderLineParser { // Объявление публичного кл
         public static void main(String[] args) {
         String line = "10;5;EXPRESS;Москва;Тверская;12";
         String delimiter = ";";
-        String regex  = Pattern.quote(delimiter);
 
-        System.out.println(regex);
+        System.out.println(delimiter);
 
         OrderDraft result = parse(line);
         System.out.println("Данные валидного заказа со стандартным regex: " + "\nСумма заказа: " + result.getOrder().getAmount() + " Расстояние: " + result.getOrder().getDistanceKm() + " Доставка: " + result.getOrder().isExpress());
         System.out.println("Данные адреса: " + "\nГород: " + result.getAddress().getCity() + " Улица: " + result.getAddress().getStreet() + " Дом: " + result.getAddress().getHouse());
         System.out.println("Формат доставки: " + result.getMode());
 
-        OrderDraft result1 = parse(line, Pattern.quote(delimiter));
+        OrderDraft result1 = parse(line, delimiter);
         System.out.println("\nДанные валидного заказа с разделителем delimiter: " + "\nСумма заказа: " + result1.getOrder().getAmount() + " Расстояние: " + result1.getOrder().getDistanceKm() + " Доставка: " + result1.getOrder().isExpress());
         System.out.println("Данные адреса: " + "\nГород: " + result1.getAddress().getCity() + " Улица: " + result1.getAddress().getStreet() + " Дом: " + result1.getAddress().getHouse());
         System.out.println("Формат доставки: " + result1.getMode());
